@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Gestión de Productos</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 12px;
+      width: 320px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-login {
+      background: #4f7cff;
+      color: white;
+    }
+
+    .btn-register {
+      background: #22c55e;
+      color: white;
+    }
+
+    .message {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Gestión de Productos</h2>
+
+    <input id="username" placeholder="Usuario" />
+    <input id="password" type="password" placeholder="Contraseña" />
+
+    <button class="btn-register" onclick="register()">Registrar</button>
+    <button class="btn-login" onclick="login()">Iniciar sesión</button>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    const API = "/api/auth";
+
+    async function register() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      const res = await fetch(`${API}/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        document.getElementById("message").innerText = "Usuario registrado correctamente ✅";
+      } else {
+        document.getElementById("message").innerText = data.message || "Error al registrar";
+      }
+    }
+
+    async function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      const res = await fetch(`${API}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.token) {
+        // Guardar token
+        localStorage.setItem("token", data.token);
+
+        // Redirigir a la app bonita
+        window.location.href = "/app.html";
+      } else {
+        document.getElementById("message").innerText = data.message || "Credenciales incorrectas ❌";
+      }
+    }
+  </script>
+
+</body>
+</html>

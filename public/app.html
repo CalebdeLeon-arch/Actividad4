@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestión de Productos</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Gestión de Productos</h1>
+        <p class="muted">CRUD protegido con JWT</p>
+      </div>
+      <button id="btnLogout" class="btn btn-ghost">Cerrar sesión</button>
+    </header>
+
+    <section class="card">
+      <h2>Crear producto</h2>
+
+      <form id="productForm">
+        <input id="nombre" placeholder="Nombre" required />
+        <input id="precio" type="number" placeholder="Precio" required />
+        <input id="stock" type="number" placeholder="Stock" required />
+        <button class="btn btn-primary" type="submit">Guardar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Mis productos</h2>
+      <div id="products"></div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
